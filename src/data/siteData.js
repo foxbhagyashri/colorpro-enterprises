@@ -1,11 +1,13 @@
 export const SITE_INFO = {
-  brand: 'COLOURPRO ENTERPRISES',
+  brand: 'Colourpro Protective Pvt Ltd.',
   shortBrand: 'COLOURPRO',
-  subBrand: 'PROTECTIVE COATINGS & SOLUTIONS',
+  subBrand: 'PROTECTIVE PVT. LTD.',
   tagline: 'Protecting Assets. Powering Industries.',
   contactPerson: 'Mr. Abdul Jamadar, Managing Director',
-  address: 'Shop No. 1, Sr. No. 5/4, Dattanagar, Pune-Alandi Road, Dighi, Pune 411 015',
-  email: 'colourproenterprises1996@gmail.com',
+  address: '5th Floor, Balaji Business Centre, Baner, Pune 411045',
+  storeAddress:
+    'Shop No. 1, Sr. No. 5/4, Dattanagar, Pune-Alandi Road, Dighi, Pune 411015',
+  email: 'enquiry@colourpro.in',
   phone: '+91 95613 51396',
   secondaryPhone: '+91 97678 70502',
   hours: [
@@ -30,7 +32,7 @@ export const NAV_LINKS = [
   },
   { label: 'Projects', href: '#projects' },
   { label: 'Insights', href: '#blog' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Contact Us', href: '#contact' },
 ];
 
 export const HERO_SLIDES = [
@@ -56,6 +58,18 @@ export const HERO_SLIDES = [
       'Batch-certified supply for Steel Fabrication, Oil & Gas, Power & Pharma.',
       'Technical specification support aligned with ISO 12944, ASTM & NACE/SSPC.',
       'Reliable wholesale stock with priority dispatch for plant shutdowns.',
+    ],
+  },
+  {
+    id: 3,
+    subtitle: 'Five Authorised Brands. One Technical Partner.',
+    title: ['Reliable Supply', '& Certified', 'Site Execution'],
+    image:
+      'https://plus.unsplash.com/premium_photo-1681426730828-bfee2d13861d?auto=format&fit=crop&w=1920&q=85',
+    checklist: [
+      'Genuine, traceable drums backed by manufacturer warranty certificates.',
+      'End-to-end support from Sa 2.5 surface prep to final DFT handover.',
+      'Dedicated coverage across Baner, Dighi, Chakan, and all Maharashtra.',
     ],
   },
 ];
@@ -105,7 +119,7 @@ export const SERVICES_DATA = [
     category: 'Coating Systems',
     desc: 'Galvanic corrosion protection shielding structural steel, PEB buildings, and coastal infrastructure.',
     image:
-      'https://plus.unsplash.com/premium_photo-1664300608028-15bcc4da4996?auto=format&fit=crop&w=900&q=80',
+      'https://plus.unsplash.com/premium_photo-1681426730828-bfee2d13861d?auto=format&fit=crop&w=900&q=80',
   },
   {
     id: 4,
@@ -121,7 +135,15 @@ export const SERVICES_DATA = [
     category: 'Application & Prep',
     desc: 'Mechanical cleaning and abrasive blasting to Sa/St standards ensuring maximum substrate adhesion.',
     image:
-      'https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=900&q=80',
+      'https://plus.unsplash.com/premium_photo-1661933050836-3f9e3d7eda61?auto=format&fit=crop&w=900&q=80',
+  },
+  {
+    id: 6,
+    title: 'Industrial Maintenance & Recoating',
+    category: 'Application & Prep',
+    desc: 'Shutdown maintenance painting, spot repair, and refurbishment of existing plant assets and factory steel.',
+    image:
+      'https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=900&q=80',
   },
 ];
 
@@ -179,7 +201,7 @@ export const PROJECTS_DATA = [
     title: 'Structural Steel & PEB Anti-Corrosive System',
     location: 'Pune & Chakan Industrial Belt',
     beforeImage:
-      'https://plus.unsplash.com/premium_photo-1664300608028-15bcc4da4996?auto=format&fit=crop&w=900&q=60&sat=-85',
+      'https://plus.unsplash.com/premium_photo-1681426730828-bfee2d13861d?auto=format&fit=crop&w=900&q=80',
     afterImage:
       'https://plus.unsplash.com/premium_photo-1681426730828-bfee2d13861d?auto=format&fit=crop&w=900&q=80',
   },
@@ -188,7 +210,7 @@ export const PROJECTS_DATA = [
     title: 'Process Tank Farm Epoxy & PU Refurbishment',
     location: 'Maharashtra Industrial Zone',
     beforeImage:
-      'https://plus.unsplash.com/premium_photo-1661933050836-3f9e3d7eda61?auto=format&fit=crop&w=900&q=60&sat=-85',
+      'https://plus.unsplash.com/premium_photo-1664299488927-4352e3d2a71e?auto=format&fit=crop&w=900&q=80',
     afterImage:
       'https://plus.unsplash.com/premium_photo-1664299488927-4352e3d2a71e?auto=format&fit=crop&w=900&q=80',
   },
@@ -240,7 +262,7 @@ export const BLOG_POSTS = [
     date: 'Technical Insight',
     title: 'Specifying Corrosion Categories C2–C5 for Steel Structures & PEBs',
     image:
-      'https://plus.unsplash.com/premium_photo-1664300608028-15bcc4da4996?auto=format&fit=crop&w=900&q=80',
+      'https://plus.unsplash.com/premium_photo-1681426730828-bfee2d13861d?auto=format&fit=crop&w=900&q=80',
   },
   {
     id: 2,
@@ -248,7 +270,7 @@ export const BLOG_POSTS = [
     date: 'Application SOP',
     title: 'Why Sa 2.5 & St 3 Surface Preparation Decides Coating Lifespan',
     image:
-      'https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=900&q=80',
+      'https://plus.unsplash.com/premium_photo-1661933050836-3f9e3d7eda61?auto=format&fit=crop&w=900&q=80',
   },
   {
     id: 3,

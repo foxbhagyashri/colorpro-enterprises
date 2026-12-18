@@ -107,8 +107,14 @@ export default function ContactUsPage({ onNavigate }) {
                   <MapPin size={24} />
                 </div>
                 <div>
-                  <h3>Our Location</h3>
-                  <p>{SITE_INFO.address}</p>
+                  <h3>Our Locations</h3>
+                  <p>
+                    <strong>Corporate Office:</strong> {SITE_INFO.address}
+                  </p>
+                  <p style={{ marginTop: '6px' }}>
+                    <strong>Store (Colourpro Enterprises):</strong>{' '}
+                    {SITE_INFO.storeAddress}
+                  </p>
                 </div>
               </div>
             </AnimateOnScroll>
@@ -136,8 +142,8 @@ export default function ContactUsPage({ onNavigate }) {
             <AnimateOnScroll type="fade-right">
               <div className="contact-map-box">
                 <iframe
-                  title="COLOURPRO ENTERPRISES Pune Location Map"
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d30246.23892954602!2d73.85889!3d18.6256!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2c79d6c000001%3A0x6026b4628d76988f!2sDighi%2C%20Pimpri-Chinchwad%2C%20Maharashtra%20411015!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
+                  title="Colourpro Protective Pvt Ltd. Baner Pune Location Map"
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d30258.598!2d73.776!3d18.559!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2becdc1d7c5fd%3A0x6d3c84a8e27f6c3f!2sBaner%2C%20Pune%2C%20Maharashtra%20411045!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
                   allowFullScreen

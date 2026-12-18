@@ -233,6 +233,88 @@ button {
   stroke: var(--accent);
 }
 
+/* ================= FLOATING WHATSAPP & CALL ================= */
+.floating-actions {
+  position: fixed;
+  left: 26px;
+  bottom: 26px;
+  z-index: 998;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.float-btn {
+  position: relative;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 12px 28px rgba(16, 45, 80, 0.24);
+  transition: var(--transition);
+}
+
+.float-btn.float-whatsapp {
+  background: #25d366;
+  animation: whatsappPulse 2.4s infinite;
+}
+
+.float-btn.float-call {
+  background: var(--primary);
+}
+
+.float-btn:hover {
+  transform: translateY(-3px) scale(1.06);
+}
+
+.float-tooltip {
+  position: absolute;
+  left: 64px;
+  top: 50%;
+  transform: translateY(-50%) translateX(-6px);
+  background: var(--text-navy);
+  color: #ffffff;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  box-shadow: 0 8px 20px rgba(16, 45, 80, 0.2);
+  transition: var(--transition);
+}
+
+.float-btn:hover .float-tooltip {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+
+@keyframes whatsappPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 14px rgba(37, 211, 102, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+  }
+}
+
+@media (max-width: 768px) {
+  .floating-actions {
+    left: 16px;
+    bottom: 18px;
+  }
+
+  .float-tooltip {
+    display: none;
+  }
+}
+
 /* ================= BUTTONS (vl-btn1 / vl-btn2) ================= */
 .vl-btn1,
 .vl-btn2 {
@@ -1224,6 +1306,10 @@ button {
   overflow: hidden;
 }
 
+.ba-before-layer img {
+  filter: grayscale(88%) sepia(0.34) contrast(1.08) brightness(0.84);
+}
+
 .ba-divider {
   position: absolute;
   top: 0;
@@ -1321,6 +1407,30 @@ button {
   line-height: 1.5;
   color: var(--text-navy);
   margin-bottom: 28px;
+}
+
+.testimonial-slide-inner {
+  animation: heroFadeUp 0.55s ease forwards;
+}
+
+.testimonial-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+
+.testimonial-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--border-warm);
+  transition: var(--transition);
+}
+
+.testimonial-dot.active {
+  width: 28px;
+  background: var(--primary);
 }
 
 .testimonial-author {

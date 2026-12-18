@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import './styles/saiin.css';
 import {
   CustomCursor,
+  FloatingContactWidget,
   Preloader,
   ScrollProgress,
 } from './components/Animations';
@@ -83,6 +84,7 @@ export default function App() {
       <Preloader />
       <CustomCursor />
       <ScrollProgress />
+      <FloatingContactWidget />
 
       <Header currentPage={page} onNavigate={navigateTo} />
       <main>

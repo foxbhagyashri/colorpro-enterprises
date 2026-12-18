@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useInView } from '../hooks/useInView';
-import { ArrowUp } from './Icons';
+import { SITE_INFO } from '../data/siteData';
+import { ArrowUp, Phone, WhatsAppIcon } from './Icons';
 
 export function AnimateOnScroll({
   children,
@@ -117,7 +118,7 @@ export function Preloader() {
   return (
     <div className={`preloader ${hidden ? 'preloader-hidden' : ''}`}>
       <div className="loader-ring" />
-      <div className="loader-brand">COLOURPRO ENTERPRISES</div>
+      <div className="loader-brand">Colourpro Protective Pvt Ltd.</div>
     </div>
   );
 }
@@ -205,5 +206,37 @@ export function ScrollProgress() {
       </svg>
       <ArrowUp size={18} strokeWidth={2.4} />
     </button>
+  );
+}
+
+export function FloatingContactWidget() {
+  const digits = SITE_INFO.phone.replace(/[^\d]/g, '');
+  const message = encodeURIComponent(
+    `Hello ${SITE_INFO.brand}, I would like to enquire about industrial protective coatings.`
+  );
+  const whatsappUrl = `https://wa.me/${digits}?text=${message}`;
+
+  return (
+    <div className="floating-actions" aria-label="Quick contact options">
+      <a
+        href={`tel:${SITE_INFO.phone}`}
+        className="float-btn float-call"
+        aria-label={`Call ${SITE_INFO.phone}`}
+      >
+        <Phone size={21} />
+        <span className="float-tooltip">Call {SITE_INFO.phone}</span>
+      </a>
+
+      <a
+        href={whatsappUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="float-btn float-whatsapp"
+        aria-label="Chat on WhatsApp"
+      >
+        <WhatsAppIcon size={24} />
+        <span className="float-tooltip">WhatsApp Enquiry</span>
+      </a>
+    </div>
   );
 }

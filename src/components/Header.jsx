@@ -83,7 +83,7 @@ export default function Header({ currentPage = 'home', onNavigate }) {
                 <img src="/colorpro-logo.png" alt="COLOURPRO ENTERPRISES Logo" className="vl-logo-img" />
                 <span className="vl-logo-text">
                   <span>{SITE_INFO.shortBrand}</span>
-                  <span className="vl-logo-sub">ENTERPRISES</span>
+                  <span className="vl-logo-sub">{SITE_INFO.subBrand}</span>
                 </span>
               </a>
 
@@ -158,7 +158,7 @@ export default function Header({ currentPage = 'home', onNavigate }) {
             <img src="/colorpro-logo.png" alt="COLOURPRO ENTERPRISES Logo" className="vl-logo-img" />
             <span className="vl-logo-text">
               <span>{SITE_INFO.shortBrand}</span>
-              <span className="vl-logo-sub">ENTERPRISES</span>
+              <span className="vl-logo-sub">{SITE_INFO.subBrand}</span>
             </span>
           </a>
           <button

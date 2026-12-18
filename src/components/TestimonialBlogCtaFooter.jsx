@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   BLOG_POSTS,
   GALLERY_IMAGES,
@@ -23,6 +23,16 @@ import {
 
 export function TestimonialSection() {
   const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    if (paused) return undefined;
+    const timer = setInterval(() => {
+      setActive((i) => (i + 1) % TESTIMONIALS_DATA.length);
+    }, 4500);
+    return () => clearInterval(timer);
+  }, [paused]);
+
   const current = TESTIMONIALS_DATA[active];
 
   const prev = () =>
@@ -48,21 +58,41 @@ export function TestimonialSection() {
         </div>
 
         <AnimateOnScroll type="fade-up" delay={120}>
-          <div className="testimonial-card">
-            <div className="testimonial-stars">
-              {Array.from({ length: current.rating }).map((_, idx) => (
-                <Star key={idx} size={18} />
-              ))}
+          <div
+            className="testimonial-card"
+            onMouseEnter={() => setPaused(true)}
+            onMouseLeave={() => setPaused(false)}
+          >
+            <div key={current.id} className="testimonial-slide-inner">
+              <div className="testimonial-stars">
+                {Array.from({ length: current.rating }).map((_, idx) => (
+                  <Star key={idx} size={18} />
+                ))}
+              </div>
+
+              <p className="testimonial-quote">{current.quote}</p>
+
+              <div className="testimonial-author">
+                <img src={current.avatar} alt={current.name} />
+                <div className="testimonial-author-info">
+                  <h4>{current.name}</h4>
+                  <span>{current.role}</span>
+                </div>
+              </div>
             </div>
 
-            <p className="testimonial-quote">{current.quote}</p>
-
-            <div className="testimonial-author">
-              <img src={current.avatar} alt={current.name} />
-              <div className="testimonial-author-info">
-                <h4>{current.name}</h4>
-                <span>{current.role}</span>
-              </div>
+            <div className="testimonial-dots" role="tablist" aria-label="Testimonial slides">
+              {TESTIMONIALS_DATA.map((item, idx) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={idx === active}
+                  aria-label={`View testimonial ${idx + 1}`}
+                  className={`testimonial-dot ${idx === active ? 'active' : ''}`}
+                  onClick={() => setActive(idx)}
+                />
+              ))}
             </div>
 
             <div className="carousel-nav-row" style={{ marginTop: 0, marginBottom: '28px' }}>
@@ -222,7 +252,7 @@ export function FooterSection({ onNavigate }) {
               <span className="vl-logo-text">
                 <span>{SITE_INFO.shortBrand}</span>
                 <span className="vl-logo-sub" style={{ color: 'var(--accent)' }}>
-                  ENTERPRISES
+                  {SITE_INFO.subBrand}
                 </span>
               </span>
             </a>
@@ -257,8 +287,8 @@ export function FooterSection({ onNavigate }) {
           </div>
 
           <div className="footer-col">
-            <h3>Subscribe Our Newsletter</h3>
-            <form className="newsletter-form" onSubmit={handleSubmit}>
+            <h3>Contact Details</h3>
+            {/* <form className="newsletter-form" onSubmit={handleSubmit}>
               <input
                 type="email"
                 placeholder="Enter your email..."
@@ -267,7 +297,7 @@ export function FooterSection({ onNavigate }) {
                 required
               />
               <button type="submit">Subscribe</button>
-            </form>
+            </form> */}
             {subscribed && (
               <p style={{ color: 'var(--accent)', fontSize: '13px', marginBottom: '12px' }}>
                 Thanks for subscribing! We’ll send seasonal color guides soon.
@@ -279,9 +309,13 @@ export function FooterSection({ onNavigate }) {
                 <Mail size={15} />
                 <span>{SITE_INFO.email}</span>
               </div>
-              <div className="header-top-item">
-                <MapPin size={15} />
-                <span>{SITE_INFO.address}</span>
+              <div className="header-top-item" style={{ alignItems: 'flex-start' }}>
+                <MapPin size={15} style={{ marginTop: '3px', flexShrink: 0 }} />
+                <span>
+                  <strong>Office:</strong> {SITE_INFO.address}
+                  <br />
+                  <strong>Store:</strong> {SITE_INFO.storeAddress}
+                </span>
               </div>
               <div className="header-top-item">
                 <Phone size={15} />
